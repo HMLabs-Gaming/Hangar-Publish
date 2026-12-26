@@ -18,10 +18,12 @@
 
 ---
 
+[Website documentation](https://hmlabs.eu/projects/infrastructure/hangar-publish/) (planned) · [Local guides](docs/index.md)
+
 ## 🌟 Features
 
 - Create multi-platform releases on [Hangar](https://hangar.papermc.io) using GitHub Workflows.
-- Advanced Glob Pattern matching using [Glob](https://www.npmjs.com/package/glob) in file paths.
+- Advanced Glob Pattern matching using [fast-glob](https://www.npmjs.com/package/fast-glob) in file paths.
 - Semver [version ranges support](https://github.com/npm/node-semver#ranges) for dependency definitions like `>=1.19`.
 
 ---
@@ -44,7 +46,7 @@
 
 ### 3. Add to Workflow
 
-Add `milkdrinkers/Hangar-Publish@v2` to your workflow with the desired configuration.
+Add `HMLabs-Gaming/Hangar-Publish@v2.3.1` to your workflow with the desired configuration.
 
 ---
 
@@ -82,8 +84,8 @@ Add `milkdrinkers/Hangar-Publish@v2` to your workflow with the desired configura
     - `path` a file path to what you wish to upload. Suppports advanced [Glob](https://www.digitalocean.com/community/tools/glob) patterns.
     - `platforms` - JSON array holding a list of platforms.
       - `<platform>` - A platform entry, either `PAPER`, `VELOCITY` or `WATERFALL`.
-    - `url` boolean which determines wether to use `path` or `externalURL`. Default, `false`.
-    - `externalURL` url to the file to download, used instead of `path`.
+    - `url` boolean which determines wether to use `path` or `externalUrl`. Default, `false`.
+    - `externalUrl` url to the file to download, used instead of `path`.
 
 #### Upload JAR File
 
@@ -168,19 +170,19 @@ This will upload any `.jar` files that exist under any directory `/build/libs/`,
   - `<platform>` - The platform this configuration is for, either `PAPER`, `VELOCITY` or `WATERFALL`.
     - `<array>` a JSON array holding all the supported versions. Suppport
 
-Supported Semver version patterns:
+Supported Paper semver patterns (use exact versions for Velocity and Waterfall):
 
 - Exact versions: `"1.20.4"`
 - Minimum versions: `">=1.19"`
-- Version ranges: `"1.16-1.18.2"`
+- Version ranges: `"1.16 - 1.18.2"`
 - Minor version wildcards: `"1.20.x"`
 
 ```yaml
 platform_dependencies: |
   {
     "PAPER": ["1.20.4", ">=1.19", "1.18.x"],
-    "VELOCITY": [">=3.0.0"],
-    "WATERFALL": [">=1.19"]
+    "VELOCITY": ["3.2.0"],
+    "WATERFALL": ["1.19"]
   }
 ```
 
@@ -244,7 +246,7 @@ jobs:
         run: ./gradlew build
         
       - name: Upload to Hangar
-        uses: milkdrinkers/Hangar-Publish@v2
+        uses: HMLabs-Gaming/Hangar-Publish@v2.3.1
         with:
           api_token: ${{ secrets.HANGAR_TOKEN }}
           slug: ${{ github.event.repository.name }}
@@ -273,7 +275,7 @@ jobs:
 
 ```yaml
 - name: Upload to Hangar
-  uses: milkdrinkers/Hangar-Publish@v2
+  uses: HMLabs-Gaming/Hangar-Publish@v2.3.1
   with:
     api_token: ${{ secrets.HANGAR_TOKEN }}
     slug: MyNetworkPlugin
@@ -329,7 +331,7 @@ jobs:
 ```yaml
 - name: Upload Beta to Hangar
   if: contains(github.event.release.tag_name, 'beta')
-  uses: milkdrinkers/Hangar-Publish@v2
+  uses: HMLabs-Gaming/Hangar-Publish@v2.3.1
   with:
     api_token: ${{ secrets.HANGAR_TOKEN }}
     slug: MyPlugin
@@ -380,7 +382,7 @@ jobs:
 
 ### Bugs & Feature Requests
 
-If you happen to find any bugs or wish to request a feature, please open an issue on our [issue tracker here](https://github.com/milkdrinkers/Hangar-Publish/issues).
+If you happen to find any bugs or wish to request a feature, please open an issue on our [issue tracker here](https://github.com/HMLabs-Gaming/Hangar-Publish/issues).
 
 Making your issue easy to read and follow will usually result in it being handled faster. Failure to provide the requested information in an issue may result in it being closed.
 
