@@ -30,6 +30,7 @@ export const getPlatformVersions = async (platform: string) => {
 
     const response = await fetch(
       `https://hangar.papermc.io/api/v1/platforms/${platform.toLowerCase()}/versions`,
+      { headers: { Connection: "close" } },
     );
 
     if (!response.ok) {

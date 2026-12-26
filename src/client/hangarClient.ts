@@ -32,6 +32,7 @@ export class HangarClient {
         {
           method: "POST",
           headers: {
+            Connection: "close",
             "User-Agent": `hangar-publish; ${slug};`,
           },
         },
@@ -114,6 +115,7 @@ export class HangarClient {
         {
           method: "POST",
           headers: {
+            Connection: "close",
             "User-Agent": `hangar-publish; ${slug};`,
             Authorization: token,
             ...form.getHeaders(),
